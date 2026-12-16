@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Getting code from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building my CI/CD project'
+                sh 'ls -la'
+            }
+        }
+
+        stage('Success') {
+            steps {
+                echo 'Jenkins build completed successfully!'
+            }
+        }
+    }
+}
